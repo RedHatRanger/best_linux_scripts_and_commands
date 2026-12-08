@@ -1,4 +1,5 @@
-# ansible-builder build -v 3 --no-cache -t artifactory.example.com/awx-operator/ansible/team-ee:2.0
+# ansible-builder build -v 3 --no-cache -t gitlab.example.com:5050/<team>/<project>/my-ee:2.5
+
 version: 3
 
 images:
@@ -39,7 +40,7 @@ additional_build_steps:
     - COPY _build/wheels/ /tmp/shared_wheels/
     - ENV PIP_NO_INDEX=1
     - ENV PIP_FIND_LINKS=/tmp/shared_wheels
-    - ENV PIP_EXTRA_INDEX_URL=https://artifactory.example.com/artifactory/api/pypi/pypi-authorized/simple
+    - ENV PIP_EXTRA_INDEX_URL=https://artifactory.example.com/artifactory/api/pypi/pypi-remote/simple
     - RUN python3 -m pip config set global.trusted-host artifactory.example.com
 
     # Add CA certs
